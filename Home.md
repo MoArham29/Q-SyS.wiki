@@ -147,5 +147,102 @@ Two types of emails are sent:
 2. When their number is called
 
 
+# 7. Major Architectural Change: SMS Removed
+
+This was a big upgrade in the project.
+
+I have removed:
+
+Twilio Library
+
+SMS capabilities
+
+SMS code from system.py and notifications.py
+
+I removed this feature because of phone number authorisations by government laws.
+
+Replaced with:
+Simpler, more reliable Email-only notifications
+
+# 8. Three Complete Professional GUI Applications (CustomTkinter)
+## Customer App GUI
+
+_**customer_app_gui.py**_
+
+Replaced the old console version.
+
+Features:
+
+* A professional theme
+
+* Modern entry fields
+
+* Large Register button
+
+* Success pop-up with ticket number
+
+* Auto email confirmation
+
+The Data Flow:
+
+Customer enters details → QueueSystem.register_customer() → JSON saved → Display screen updates
+
+## Operator App GUI
+
+_**operator_app_gui.py**_
+
+Replaced operator console with a better dashboard.
+
+Features:
+
+* Big “Now Serving” section
+
+* Call Next Customer button
+
+* Waiting list viewer
+
+* Ticket search function
+
+* Email notification automatically sent when called
+
+The Data Flow:
+
+Operator calls next → dequeue() → now_serving updated → email sent → display refreshes
+
+##Queue Display GUI
+
+_**queue_display_gui.py**_
+
+This display GUI is Designed for monitors/TV screens.
+
+Features:
+
+* Huge digital-style number
+
+* Auto-refresh every 2 seconds
+
+* Shows list of waiting ticket numbers
+
+* Syncs live with system state
+
+* This display updates without ever being touched.
+
+# 9. Algorithms Used
+* Linked List Queue (FIFO)
+* Search-by-ticket (dictionary lookup → O(1))
+* Auto-increment ticketing
+* GUI auto-refresh loop (polling every 2 seconds)
+
+# 10. What Changed During Development
+
+    * Started with basic CLI apps → upgraded to full GUI apps
+
+    * Original SMS feature removed due to Twilio restrictions
+
+    * Notifications converted fully to email
+
+    * Queue display improved
+
+    * Storage system fixed to handle ticket continuity
 
 
